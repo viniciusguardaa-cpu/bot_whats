@@ -1,0 +1,248 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║                                                                   ║
+║          📁 NOVA ESTRUTURA DO PROJETO - ORGANIZADA               ║
+║                                                                   ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+
+📂 ESTRUTURA DE PASTAS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📁 untitled folder/                    (Raiz do projeto)
+│
+├── 📁 frontend/                       🎨 CAMADA DE APRESENTAÇÃO
+│   └── 📄 index.html                  Interface visual completa
+│                                      (HTML + CSS + JavaScript)
+│
+├── 📁 backend/                        ⚙️ CAMADA DE LÓGICA
+│   └── 📄 server.js                   Servidor Node.js + API REST
+│                                      Express + Rotas + Validação
+│
+├── 📁 database/                       💾 CAMADA DE DADOS
+│   └── 📄 reservas.db                 Banco SQLite (auto-criado)
+│                                      Tabela: mesas
+│
+├── 📁 docs/                           📚 DOCUMENTAÇÃO
+│   ├── 📄 LEIA-ME-PRIMEIRO.txt        Guia de boas-vindas
+│   ├── 📄 COMECE_AQUI.txt             Visão geral do sistema
+│   ├── 📄 INICIO_RAPIDO.md            Guia rápido (3 passos)
+│   ├── 📄 FLUXO_SISTEMA.md            Como tudo funciona
+│   ├── 📄 RESUMO_VISUAL.md            Diagramas e visualizações
+│   ├── 📄 INSTALACAO.md               Guia de instalação
+│   ├── 📄 TESTES_API.md               Como testar a API
+│   ├── 📄 COMANDOS.txt                Comandos úteis
+│   ├── 📄 FAQ.md                      Perguntas frequentes
+│   └── 📄 dados_teste.json            Dados para testes
+│
+├── 📄 package.json                    Configuração do Node.js
+├── 📄 package-lock.json               Lock de dependências
+├── 📄 .gitignore                      Arquivos ignorados pelo Git
+├── 📄 instalar_node.sh                Script de instalação
+├── 📄 README.md                       Documentação principal
+└── 📄 ESTRUTURA.txt                   Este arquivo
+
+
+🏗️ ARQUITETURA EM CAMADAS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌────────────────────────────────────────────────────────────────┐
+│  CAMADA 1: FRONTEND (Apresentação)                            │
+│  📁 frontend/index.html                                        │
+│                                                                │
+│  Responsabilidades:                                            │
+│  • Interface visual do usuário                                │
+│  • Formulários de entrada                                     │
+│  • Exibição de dados                                          │
+│  • Validação básica (client-side)                             │
+│  • Comunicação com API (fetch)                                │
+└────────────────────────────────────────────────────────────────┘
+                            ↕️ HTTP/JSON
+┌────────────────────────────────────────────────────────────────┐
+│  CAMADA 2: BACKEND (Lógica de Negócio)                        │
+│  📁 backend/server.js                                          │
+│                                                                │
+│  Responsabilidades:                                            │
+│  • Servidor Express (porta 3000)                              │
+│  • API REST (6 endpoints)                                     │
+│  • Validação completa de dados                                │
+│  • Regras de negócio                                          │
+│  • Segurança e autenticação                                   │
+│  • Comunicação com banco de dados                             │
+└────────────────────────────────────────────────────────────────┘
+                            ↕️ SQL Queries
+┌────────────────────────────────────────────────────────────────┐
+│  CAMADA 3: DATABASE (Persistência)                            │
+│  📁 database/reservas.db                                       │
+│                                                                │
+│  Responsabilidades:                                            │
+│  • Armazenamento de dados                                     │
+│  • Integridade referencial                                    │
+│  • Consultas SQL                                              │
+│  • Persistência em disco                                      │
+│  • Backup e recuperação                                       │
+└────────────────────────────────────────────────────────────────┘
+
+
+🔄 FLUXO DE COMUNICAÇÃO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USUÁRIO
+   │
+   │ 1. Acessa http://localhost:3000
+   ↓
+📁 FRONTEND (index.html)
+   │
+   │ 2. Carrega interface
+   │ 3. Usuário preenche formulário
+   │ 4. JavaScript envia: fetch('POST /api/reservas')
+   ↓
+📁 BACKEND (server.js)
+   │
+   │ 5. Express recebe requisição
+   │ 6. Valida dados
+   │ 7. Executa: db.run('UPDATE mesas...')
+   ↓
+📁 DATABASE (reservas.db)
+   │
+   │ 8. SQLite processa query
+   │ 9. Salva dados
+   │ 10. Retorna resultado
+   ↑
+📁 BACKEND
+   │
+   │ 11. Formata resposta JSON
+   │ 12. Envia: res.json({mensagem: 'Sucesso!'})
+   ↑
+📁 FRONTEND
+   │
+   │ 13. Recebe resposta
+   │ 14. Atualiza interface
+   │ 15. Mostra mensagem ao usuário
+   ↑
+USUÁRIO (vê confirmação)
+
+
+📊 RESPONSABILIDADES DE CADA CAMADA:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 🎨 FRONTEND                                                     │
+├─────────────────────────────────────────────────────────────────┤
+│ ✅ HTML: Estrutura da página                                    │
+│ ✅ CSS: Estilização e design                                    │
+│ ✅ JavaScript: Lógica client-side                               │
+│ ✅ Fetch API: Requisições HTTP                                  │
+│ ✅ DOM Manipulation: Atualização dinâmica                       │
+│ ✅ Event Listeners: Captura de eventos                          │
+│ ✅ Validação básica: Campos obrigatórios                        │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ ⚙️ BACKEND                                                      │
+├─────────────────────────────────────────────────────────────────┤
+│ ✅ Node.js: Ambiente de execução                                │
+│ ✅ Express: Framework web                                       │
+│ ✅ Rotas: Definição de endpoints                                │
+│ ✅ Middleware: CORS, JSON parser                                │
+│ ✅ Validação completa: Dados e regras de negócio                │
+│ ✅ SQL Queries: Comunicação com banco                           │
+│ ✅ Error Handling: Tratamento de erros                          │
+│ ✅ Response: Formatação de respostas                            │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 💾 DATABASE                                                     │
+├─────────────────────────────────────────────────────────────────┤
+│ ✅ SQLite: Banco de dados relacional                            │
+│ ✅ Tabela mesas: Estrutura de dados                             │
+│ ✅ CRUD: Create, Read, Update, Delete                           │
+│ ✅ Constraints: Chaves primárias, únicas                        │
+│ ✅ Indexes: Otimização de consultas                             │
+│ ✅ Transactions: Integridade de dados                           │
+│ ✅ Persistência: Arquivo em disco                               │
+└─────────────────────────────────────────────────────────────────┘
+
+
+🚀 COMO RODAR O SISTEMA:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣  Instalar Node.js (se necessário):
+    → brew install node
+
+2️⃣  Instalar dependências:
+    → npm install
+
+3️⃣  Iniciar servidor:
+    → npm start
+
+4️⃣  Acessar no navegador:
+    → http://localhost:3000
+
+
+📝 COMANDOS ÚTEIS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Iniciar servidor
+npm start
+
+# Modo desenvolvimento (auto-reload)
+npm run dev
+
+# Parar servidor
+Ctrl + C
+
+# Ver estrutura de pastas
+tree -L 2
+
+# Ver arquivos por camada
+ls -la frontend/
+ls -la backend/
+ls -la database/
+ls -la docs/
+
+
+🎯 VANTAGENS DESTA ESTRUTURA:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Separação de Responsabilidades
+   Cada camada tem uma função específica
+
+✅ Fácil Manutenção
+   Alterações em uma camada não afetam as outras
+
+✅ Escalabilidade
+   Fácil adicionar novos recursos
+
+✅ Organização
+   Código limpo e bem estruturado
+
+✅ Colaboração
+   Múltiplos desenvolvedores podem trabalhar simultaneamente
+
+✅ Testabilidade
+   Cada camada pode ser testada independentemente
+
+✅ Reutilização
+   Componentes podem ser reutilizados
+
+✅ Documentação
+   Estrutura clara facilita entendimento
+
+
+📚 DOCUMENTAÇÃO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Toda a documentação está na pasta docs/:
+
+• LEIA-ME-PRIMEIRO.txt  → Comece por aqui!
+• INICIO_RAPIDO.md      → Guia de 3 passos
+• FLUXO_SISTEMA.md      → Entenda o fluxo completo
+• FAQ.md                → Perguntas frequentes
+• COMANDOS.txt          → Comandos prontos
+
+
+═══════════════════════════════════════════════════════════════════
+
+    ✅ Estrutura organizada e pronta para desenvolvimento!
+
+═══════════════════════════════════════════════════════════════════
