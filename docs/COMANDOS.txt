@@ -1,0 +1,289 @@
+═══════════════════════════════════════════════════════════════════
+  📋 COMANDOS PRONTOS PARA COPIAR E COLAR
+═══════════════════════════════════════════════════════════════════
+
+🔧 INSTALAÇÃO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Navegar até a pasta do projeto
+cd "/Users/viniciusg./Documents/untitled folder"
+
+# Instalar Node.js (Mac com Homebrew)
+brew install node
+
+# OU usar o script automático
+./instalar_node.sh
+
+# Verificar instalação do Node.js
+node --version
+npm --version
+
+# Instalar dependências do projeto
+npm install
+
+
+🚀 EXECUTAR O SISTEMA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Iniciar o servidor
+npm start
+
+# Parar o servidor (no terminal onde está rodando)
+Ctrl + C
+
+# Iniciar em modo desenvolvimento (com auto-reload)
+npm run dev
+
+
+🌐 ACESSAR NO NAVEGADOR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# URL principal
+http://localhost:3000
+
+# Testar API - Listar mesas
+http://localhost:3000/api/mesas
+
+# Testar API - Mesa específica
+http://localhost:3000/api/mesas/1
+
+# Testar API - Próxima mesa disponível
+http://localhost:3000/api/proxima-mesa
+
+
+🧪 TESTAR API COM CURL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Listar todas as mesas
+curl http://localhost:3000/api/mesas
+
+# Ver mesa específica (mesa 1)
+curl http://localhost:3000/api/mesas/1
+
+# Fazer uma reserva
+curl -X POST http://localhost:3000/api/reservas \
+  -H "Content-Type: application/json" \
+  -d '{
+    "numero_mesa": 1,
+    "nome_cliente": "João Silva",
+    "telefone": "(11) 99999-9999",
+    "data_reserva": "2024-10-25",
+    "hora_reserva": "19:00",
+    "numero_pessoas": 4
+  }'
+
+# Consultar reservas por telefone
+curl http://localhost:3000/api/reservas/\(11\)%2099999-9999
+
+# Cancelar reserva (liberar mesa 1)
+curl -X DELETE http://localhost:3000/api/reservas/1
+
+# Buscar próxima mesa disponível
+curl http://localhost:3000/api/proxima-mesa
+
+
+🔍 VERIFICAR PROCESSOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Ver processos usando a porta 3000
+lsof -i :3000
+
+# Matar processo específico (substitua PID pelo número)
+kill -9 PID
+
+# Exemplo: kill -9 12345
+
+
+🗄️ GERENCIAR BANCO DE DADOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Ver conteúdo do banco (requer sqlite3 instalado)
+sqlite3 reservas.db "SELECT * FROM mesas;"
+
+# Resetar banco de dados (apaga todas as reservas)
+rm reservas.db
+npm start
+
+# Backup do banco de dados
+cp reservas.db reservas_backup.db
+
+# Restaurar backup
+cp reservas_backup.db reservas.db
+
+
+🧹 LIMPEZA E MANUTENÇÃO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Limpar cache do npm
+npm cache clean --force
+
+# Remover node_modules e reinstalar
+rm -rf node_modules package-lock.json
+npm install
+
+# Ver dependências instaladas
+npm list
+
+# Verificar dependências desatualizadas
+npm outdated
+
+# Atualizar dependências
+npm update
+
+
+📦 INSTALAR FERRAMENTAS ADICIONAIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Instalar nodemon para desenvolvimento (auto-reload)
+npm install --save-dev nodemon
+
+# Instalar SQLite CLI (Mac)
+brew install sqlite3
+
+
+🔐 SEGURANÇA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Verificar vulnerabilidades
+npm audit
+
+# Corrigir vulnerabilidades automaticamente
+npm audit fix
+
+# Ver versões dos pacotes
+npm list --depth=0
+
+
+📊 LOGS E DEBUG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Ver logs do servidor em tempo real
+npm start
+
+# Modo debug (mais informações)
+DEBUG=* npm start
+
+# Ver últimas linhas do log
+tail -f npm-debug.log
+
+
+🌐 REDE E CONECTIVIDADE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Ver IP local
+ifconfig | grep "inet "
+
+# Testar conectividade com o servidor
+curl -I http://localhost:3000
+
+# Verificar se porta 3000 está aberta
+nc -zv localhost 3000
+
+
+📱 ACESSAR DE OUTROS DISPOSITIVOS (mesma rede)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# 1. Descobrir seu IP local
+ifconfig | grep "inet " | grep -v 127.0.0.1
+
+# 2. No celular/tablet, acesse:
+# http://SEU_IP:3000
+# Exemplo: http://192.168.1.100:3000
+
+
+🎨 ABRIR ARQUIVOS NO EDITOR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Abrir pasta no VS Code
+code .
+
+# Abrir arquivo específico
+code index.html
+code server.js
+
+
+📚 DOCUMENTAÇÃO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Ler documentação no terminal
+cat COMECE_AQUI.txt
+cat INICIO_RAPIDO.md
+cat README.md
+
+# Abrir documentação no navegador (se tiver markdown viewer)
+open README.md
+
+
+🔄 GIT (Controle de Versão)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Inicializar repositório Git
+git init
+
+# Adicionar todos os arquivos
+git add .
+
+# Fazer commit
+git commit -m "Sistema de reserva de mesas completo"
+
+# Ver status
+git status
+
+# Ver histórico
+git log
+
+
+🆘 SOLUÇÃO DE PROBLEMAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Problema: "npm: command not found"
+# Solução: Instalar Node.js
+brew install node
+
+# Problema: "Porta 3000 já está em uso"
+# Solução: Encontrar e matar processo
+lsof -i :3000
+kill -9 PID
+
+# Problema: "Cannot find module 'express'"
+# Solução: Reinstalar dependências
+npm install
+
+# Problema: Banco de dados corrompido
+# Solução: Deletar e recriar
+rm reservas.db
+npm start
+
+# Problema: Permissão negada ao executar script
+# Solução: Dar permissão de execução
+chmod +x instalar_node.sh
+
+
+⚡ ATALHOS ÚTEIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Limpar terminal
+clear
+
+# Sair do terminal
+exit
+
+# Histórico de comandos
+history
+
+# Repetir último comando
+!!
+
+# Buscar no histórico
+Ctrl + R
+
+# Cancelar comando atual
+Ctrl + C
+
+# Autocompletar
+Tab
+
+
+═══════════════════════════════════════════════════════════════════
+  💡 DICA: Copie e cole estes comandos diretamente no terminal!
+═══════════════════════════════════════════════════════════════════
